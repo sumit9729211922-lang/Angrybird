@@ -1,0 +1,172 @@
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4,#fad0c4,#ffd1ff);
+    overflow:hidden;
+    padding:20px;
+}
+
+/* Floating Hearts */
+body::before{
+    content:"❤️ ❤️ 💖 💕 ❤️ 💖";
+    position:fixed;
+    top:-50px;
+    left:0;
+    width:100%;
+    text-align:center;
+    font-size:25px;
+    opacity:.15;
+    animation:fall 15s linear infinite;
+}
+
+@keyframes fall{
+    from{transform:translateY(-100px);}
+    to{transform:translateY(110vh);}
+}
+
+.card{
+    width:100%;
+    max-width:430px;
+    background:rgba(255,255,255,.96);
+    border-radius:25px;
+    padding:25px;
+    text-align:center;
+    box-shadow:0 15px 35px rgba(0,0,0,.25);
+    animation:popup .8s ease;
+    position:relative;
+}
+
+@keyframes popup{
+    from{
+        opacity:0;
+        transform:scale(.8);
+    }
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+.slider{
+    width:220px;
+    height:220px;
+    margin:0 auto 20px;
+    overflow:hidden;
+    border-radius:20px;
+    position:relative;
+    box-shadow:0 8px 20px rgba(0,0,0,.2);
+}
+
+.slide{
+    position:absolute;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    opacity:0;
+    transition:1s;
+}
+
+.slide.active{
+    opacity:1;
+}
+
+h1{
+    color:#ff3366;
+    margin-bottom:15px;
+    font-size:28px;
+}
+
+h2{
+    color:#ff4d6d;
+    margin:15px 0;
+}
+
+p{
+    color:#444;
+    line-height:1.7;
+    margin:15px 0;
+    font-size:16px;
+}
+
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    font-size:16px;
+    cursor:pointer;
+    margin:8px;
+    transition:.3s;
+}
+
+#yes{
+    background:#ff3366;
+    color:#fff;
+}
+
+#yes:hover{
+    transform:scale(1.08);
+}
+
+#no{
+    background:#ddd;
+    position:absolute;
+}
+
+#final{
+    display:none;
+    animation:fade 1s;
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+marquee{
+    color:#ff0066;
+    font-weight:bold;
+    margin:15px 0;
+}
+
+audio{
+    width:100%;
+    margin-top:10px;
+}
+
+@media(max-width:500px){
+
+.slider{
+    width:190px;
+    height:190px;
+}
+
+h1{
+    font-size:24px;
+}
+
+p{
+    font-size:15px;
+}
+
+button{
+    width:120px;
+}
+}
